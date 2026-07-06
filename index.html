@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivani Tiwari — AI Engineer & Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0F14;
+    --surface: #121820;
+    --surface-2: #182029;
+    --line: #232C36;
+    --text: #E8EDF2;
+    --muted: #8B98A5;
+    --signal: #4C9FE8;
+    --anomaly: #FFB020;
+    --good: #34D399;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--anomaly); color:#0B0F14; }
+
+  /* ---------- utility ---------- */
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--anomaly); display:flex; align-items:center; gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:''; width:7px; height:7px; border-radius:50%; background:var(--anomaly);
+    box-shadow:0 0 0 4px rgba(255,176,32,.15);
+  }
+  h2.section-title{
+    font-family:var(--display); font-weight:600; font-size:clamp(26px,3.4vw,38px);
+    letter-spacing:-.02em; margin-bottom:6px;
+  }
+  .section-sub{ color:var(--muted); font-size:15px; margin-bottom:44px; max-width:560px; }
+  section{ padding:96px 0; border-bottom:1px solid var(--line); }
+  .tag{
+    font-family:var(--mono); font-size:12px; padding:5px 10px; border:1px solid var(--line);
+    border-radius:4px; color:var(--muted); background:var(--surface);
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(11,15,20,.85); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand{ font-family:var(--mono); font-size:14px; font-weight:600; letter-spacing:.02em; }
+  .brand span{ color:var(--anomaly); }
+  .navlinks{ display:flex; gap:28px; font-family:var(--mono); font-size:13px; color:var(--muted); }
+  .navlinks a:hover{ color:var(--text); }
+  .navlinks a{ transition:color .2s; }
+  @media (max-width:640px){ .navlinks{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    position:relative; padding-top:64px; border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    position:absolute; inset:0; z-index:0; opacity:.5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%);
+  }
+  .hero-inner{ position:relative; z-index:2; }
+  canvas#waveform{ width:100%; height:180px; display:block; margin-bottom:8px; }
+  .flag-label{
+    font-family:var(--mono); font-size:11px; color:var(--anomaly); letter-spacing:.05em;
+    text-align:right; margin-bottom:36px; opacity:.85;
+  }
+  .hero h1{
+    font-family:var(--display); font-weight:700; font-size:clamp(38px,7vw,74px);
+    line-height:1.02; letter-spacing:-.03em; max-width:920px;
+  }
+  .hero h1 .accent{ color:var(--anomaly); }
+  .hero p.lede{
+    margin-top:22px; font-size:clamp(15px,1.8vw,18px); color:var(--muted); max-width:600px;
+  }
+  .hero-meta{
+    margin-top:40px; display:flex; flex-wrap:wrap; gap:12px;
+  }
+  .hero-cta{ display:flex; gap:14px; margin-top:40px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:12px 20px; border-radius:6px;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .15s, background .2s, border-color .2s;
+  }
+  .btn-primary{ background:var(--anomaly); color:#0B0F14; font-weight:600; }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--signal); color:var(--signal); }
+
+  .scroll-cue{
+    position:absolute; bottom:28px; left:28px; font-family:var(--mono); font-size:11px;
+    color:var(--muted); display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue .bar{ width:1px; height:34px; background:linear-gradient(var(--muted), transparent); }
+
+  /* ---------- about ---------- */
+  .about-body{ font-size:16px; color:#C3CCD5; max-width:720px; }
+  .about-body b{ color:var(--text); font-weight:600; }
+  .stat-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); margin-top:48px; border:1px solid var(--line); }
+  .stat{ background:var(--surface); padding:22px 20px; }
+  .stat .num{ font-family:var(--display); font-size:28px; font-weight:600; color:var(--anomaly); }
+  .stat .label{ font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:6px; text-transform:uppercase; letter-spacing:.04em; }
+
+  /* ---------- experience timeline ---------- */
+  .timeline{ position:relative; padding-left:28px; }
+  .timeline::before{
+    content:''; position:absolute; left:0; top:6px; bottom:6px; width:1px; background:var(--line);
+  }
+  .tl-item{ position:relative; padding-bottom:44px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:''; position:absolute; left:-32px; top:5px; width:9px; height:9px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--signal);
+  }
+  .tl-role{ font-family:var(--display); font-size:19px; font-weight:600; }
+  .tl-org{ color:var(--signal); font-size:14px; margin-top:2px; }
+  .tl-date{ font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:4px; }
+  .tl-list{ margin-top:14px; padding-left:18px; color:#C3CCD5; font-size:14.5px; }
+  .tl-list li{ margin-bottom:7px; }
+  .tl-list li::marker{ color:var(--anomaly); }
+
+  /* ---------- projects ---------- */
+  .proj-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .proj-card{ background:var(--surface); padding:28px; display:flex; flex-direction:column; transition:background .2s; }
+  .proj-card:hover{ background:var(--surface-2); }
+  .proj-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:14px; }
+  .proj-title{ font-family:var(--display); font-size:18px; font-weight:600; line-height:1.3; }
+  .proj-link{ font-family:var(--mono); font-size:11px; color:var(--signal); border:1px solid var(--line); padding:4px 8px; border-radius:4px; white-space:nowrap; }
+  .proj-link:hover{ border-color:var(--signal); }
+  .proj-desc{ color:var(--muted); font-size:13.5px; margin-bottom:16px; flex:1; }
+  .proj-desc li{ margin-bottom:6px; list-style:none; padding-left:14px; position:relative; }
+  .proj-desc li::before{ content:'▸'; position:absolute; left:0; color:var(--anomaly); font-size:11px; top:2px; }
+  .proj-metric{
+    font-family:var(--mono); font-size:11px; color:var(--good); border-top:1px dashed var(--line);
+    padding-top:12px; margin-top:auto;
+  }
+
+  /* ---------- skills ---------- */
+  .skill-block{ margin-bottom:26px; }
+  .skill-cat{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--anomaly); margin-bottom:10px; }
+  .skill-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{ font-family:var(--mono); font-size:12.5px; padding:6px 12px; background:var(--surface); border:1px solid var(--line); border-radius:20px; color:#C3CCD5; }
+
+  /* ---------- education / achievements ---------- */
+  .edu-table{ width:100%; border-collapse:collapse; font-size:14px; margin-top:8px; }
+  .edu-table th{ text-align:left; font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--muted); padding:10px 14px; border-bottom:1px solid var(--line); letter-spacing:.05em; }
+  .edu-table td{ padding:14px 14px; border-bottom:1px solid var(--line); color:#C3CCD5; }
+  .edu-table tr:last-child td{ border-bottom:none; }
+  .edu-table .score{ font-family:var(--mono); color:var(--good); }
+
+  .two-col{ display:grid; grid-template-columns:1.4fr 1fr; gap:60px; }
+  @media (max-width:820px){ .two-col{ grid-template-columns:1fr; gap:40px; } }
+
+  .cert-list{ list-style:none; }
+  .cert-list li{
+    padding:14px 0; border-bottom:1px solid var(--line); font-size:14px; color:#C3CCD5;
+    display:flex; gap:10px;
+  }
+  .cert-list li:last-child{ border-bottom:none; }
+  .cert-list li::before{ content:'✓'; color:var(--good); font-family:var(--mono); }
+
+  /* ---------- contact / footer ---------- */
+  footer{ padding:90px 0 50px; text-align:center; }
+  footer h2{
+    font-family:var(--display); font-weight:600; font-size:clamp(28px,5vw,48px); letter-spacing:-.02em; margin-bottom:18px;
+  }
+  footer p{ color:var(--muted); margin-bottom:32px; }
+  .contact-links{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:60px; }
+  .foot-note{ font-family:var(--mono); font-size:11px; color:#4B5764; }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">SHIVANI<span>_</span>TIWARI</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <canvas id="waveform" height="180"></canvas>
+    <div class="flag-label">// ANOMALY FLAGGED AT t=0.68 — see below</div>
+    <h1>Building AI systems that catch<br>what shouldn't be <span class="accent">there.</span></h1>
+    <p class="lede">I'm Shivani Tiwari — an AI Engineer and Data Scientist working across machine learning, deep learning, and Generative AI. I build end-to-end ML pipelines, time-series anomaly detection systems, and RAG applications powered by large language models.</p>
+    <div class="hero-meta">
+      <span class="tag">M.Tech (AI) · IIT Jodhpur</span>
+      <span class="tag">GATE 2024 Qualified</span>
+      <span class="tag">Salempur, Deoria, UP</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#projects">View projects →</a>
+      <a class="btn btn-ghost" href="mailto:shivanitiwari645@gmail.com">Get in touch</a>
+      <a class="btn btn-ghost" href="https://github.com/shivaprogrammer" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="bar"></div>scroll</div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">01 · Signal Profile</div>
+    <h2 class="section-title">About</h2>
+    <p class="section-sub">The short version of the training run.</p>
+
+    <div class="about-body reveal">
+      <p>I'm an <b>AI Engineer and Data Scientist</b> currently finishing my M.Tech in Artificial Intelligence at <b>IIT Jodhpur</b>. My work sits at the intersection of applied deep learning and generative AI — from fairness-aware diagnostic models to LLM-powered retrieval systems.</p><br>
+      <p>I care about building models that hold up outside the notebook: pipelines that are <b>reproducible</b>, systems that are <b>fast to deploy</b>, and predictions that are <b>fair and explainable</b>. My toolkit runs from <b>PyTorch and HuggingFace</b> to <b>LangChain, FastAPI, and AWS</b> — with a habit of pruning, tuning, and stress-testing everything before calling it done.</p>
+    </div>
+
+    <div class="stat-row reveal">
+      <div class="stat"><div class="num">5+</div><div class="label">ML / GenAI Projects</div></div>
+      <div class="stat"><div class="num">23</div><div class="label">Crypto Assets Analyzed</div></div>
+      <div class="stat"><div class="num">0.23s</div><div class="label">RAG Response Latency</div></div>
+      <div class="stat"><div class="num">+38%</div><div class="label">Fraud Recall Gain</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">02 · Event Log</div>
+    <h2 class="section-title">Experience</h2>
+    <p class="section-sub">Where the signal was collected.</p>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-role">AR/VR Intern</div>
+        <div class="tl-org">National Institute of Electronics and Information Technology (NIELIT), Tezpur</div>
+        <div class="tl-date">March 2024 – May 2024</div>
+        <ul class="tl-list">
+          <li>Developed interactive data-driven AR learning applications using Unity3D and Vuforia for educational visualization.</li>
+          <li>Implemented a Blood Alcohol Concentration (BAC) analytics module simulating physiological effects from real-time user input.</li>
+          <li>Optimized rendering and system workflows for stable performance across multiple Android devices.</li>
+          <li>Conducted testing and validation to ensure reliable application deployment.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-role">Research Intern</div>
+        <div class="tl-org">Centre for Development of Advanced Computing (C-DAC), Pune</div>
+        <div class="tl-date">July 2023 – August 2023</div>
+        <ul class="tl-list">
+          <li>Evaluated network performance using Open5GS, analyzing streaming workloads across multiple video qualities.</li>
+          <li>Performed data-driven analysis of throughput, bandwidth, and latency metrics.</li>
+          <li>Generated insights to improve network efficiency and scalability.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">03 · Detections</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">Five systems, five different kinds of anomaly, bias, and signal to catch.</p>
+
+    <div class="proj-grid reveal">
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">Fairness-Aware Dermatological Diagnosis</div>
+          <a class="proj-link" href="https://github.com/shivaprogrammer/M_Tech_Thesis" target="_blank" rel="noopener">repo →</a>
+        </div>
+        <ul class="proj-desc">
+          <li>Fairness-aware CNN for dermatology classification on the Fitzpatrick17K dataset.</li>
+          <li>SNNL-based filter pruning on VGG-11 to remove bias-inducing filters.</li>
+          <li>Fairness–accuracy trade-off evaluated with Equalized Odds and FATE.</li>
+        </ul>
+        <div class="proj-metric">M.Tech Thesis · bias-aware pruning</div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">RAG System for Intelligent QA</div>
+          <a class="proj-link" href="https://github.com/shivaprogrammer/RAG_Model" target="_blank" rel="noopener">repo →</a>
+        </div>
+        <ul class="proj-desc">
+          <li>End-to-end GenAI QA system using LangChain, Llama3, and ObjectBox vector database.</li>
+          <li>Semantic retrieval with HuggingFace BGE embeddings.</li>
+          <li>Streamlit interface for document ingestion and contextual querying.</li>
+        </ul>
+        <div class="proj-metric">0.23s average response latency</div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">Crypto Anomaly Detection (LSTM + Transformers)</div>
+          <a class="proj-link" href="https://github.com/shivaprogrammer/Crypto_Anomaly_Detection" target="_blank" rel="noopener">repo →</a>
+        </div>
+        <ul class="proj-desc">
+          <li>Multivariate time-series anomaly detection across financial assets.</li>
+          <li>LSTM Autoencoder and Transformer architectures compared head-to-head.</li>
+          <li>Optuna-based hyperparameter tuning to sharpen detection accuracy.</li>
+        </ul>
+        <div class="proj-metric">23 crypto assets, incl. Bitcoin</div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">Credit Card Fraud Detection</div>
+          <a class="proj-link" href="https://github.com/shivaprogrammer/Credit_card_Fraud_Detection" target="_blank" rel="noopener">repo →</a>
+        </div>
+        <ul class="proj-desc">
+          <li>Supervised ML pipeline built for a heavily imbalanced dataset.</li>
+          <li>SMOTE and SMOTEENN resampling to lift minority-class recall.</li>
+          <li>SHAP explainability integrated for transparent decisions.</li>
+        </ul>
+        <div class="proj-metric">+38% minority-class recall</div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">Customer Segmentation (Unsupervised)</div>
+          <a class="proj-link" href="https://github.com/shivaprogrammer/Machine_Learning_Project" target="_blank" rel="noopener">repo →</a>
+        </div>
+        <ul class="proj-desc">
+          <li>K-Means, GMM, DBSCAN, and Hierarchical clustering compared.</li>
+          <li>RFM-based feature engineering for sharper segments.</li>
+          <li>Clusters evaluated with Silhouette Score and Davies–Bouldin Index.</li>
+        </ul>
+        <div class="proj-metric">4 clustering methods benchmarked</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">04 · Stack Trace</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-sub">The instruments, tuned and ready.</p>
+
+    <div class="reveal">
+      <div class="skill-block">
+        <div class="skill-cat">Programming</div>
+        <div class="skill-chips">
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">C / C++</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">Data Science & Analytics</div>
+        <div class="skill-chips">
+          <span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Scikit-learn</span>
+          <span class="chip">Matplotlib</span><span class="chip">Seaborn</span><span class="chip">Plotly</span><span class="chip">SciPy</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">Machine Learning / Deep Learning</div>
+        <div class="skill-chips">
+          <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Keras</span>
+          <span class="chip">CNNs</span><span class="chip">LSTMs</span><span class="chip">Transformers</span>
+          <span class="chip">Autoencoders</span><span class="chip">Attention Mechanisms</span><span class="chip">Transfer Learning</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">Generative AI / LLMs</div>
+        <div class="skill-chips">
+          <span class="chip">LangChain</span><span class="chip">HuggingFace Transformers</span><span class="chip">RAG Pipelines</span>
+          <span class="chip">Vector Databases</span><span class="chip">Embedding Models</span><span class="chip">Prompt Engineering</span>
+          <span class="chip">LLM Fine-Tuning</span><span class="chip">PEFT</span><span class="chip">LoRA</span>
+          <span class="chip">Llama</span><span class="chip">Mistral</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">Data Engineering & MLOps</div>
+        <div class="skill-chips">
+          <span class="chip">Feature Engineering</span><span class="chip">Model Optimization</span><span class="chip">Hyperparameter Tuning</span>
+          <span class="chip">W&B</span><span class="chip">Ray Tune</span><span class="chip">Docker</span>
+          <span class="chip">AWS S3 / EC2 / SageMaker</span><span class="chip">CI/CD</span><span class="chip">Model Serving</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">API & Deployment</div>
+        <div class="skill-chips">
+          <span class="chip">FastAPI</span><span class="chip">Streamlit</span><span class="chip">REST APIs</span>
+          <span class="chip">ONNX Runtime</span><span class="chip">Model Quantization</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-cat">Tools</div>
+        <div class="skill-chips">
+          <span class="chip">Git</span><span class="chip">Jupyter</span><span class="chip">VS Code</span><span class="chip">Linux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap two-col">
+    <div class="reveal">
+      <div class="eyebrow">05 · Training Data</div>
+      <h2 class="section-title">Education</h2>
+      <p class="section-sub">The foundation model.</p>
+
+      <table class="edu-table">
+        <thead>
+          <tr><th>Degree</th><th>Institute</th><th>Score</th><th>Year</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>M.Tech, Artificial Intelligence</td>
+            <td>IIT Jodhpur</td>
+            <td class="score">7.27 CGPA</td>
+            <td>2024–2026</td>
+          </tr>
+          <tr>
+            <td>B.Tech, Computer Science & Engineering</td>
+            <td>Tezpur University, Assam</td>
+            <td class="score">7.98 CGPA</td>
+            <td>2020–2024</td>
+          </tr>
+          <tr>
+            <td>Senior Secondary</td>
+            <td>CBSE Board</td>
+            <td class="score">90.4%</td>
+            <td>2019</td>
+          </tr>
+          <tr>
+            <td>Secondary</td>
+            <td>CBSE Board</td>
+            <td class="score">10 CGPA</td>
+            <td>2017</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:36px; font-family:var(--mono); font-size:12px; color:var(--muted);">Key courses — Data Structures, Algorithms, DBMS, Machine Learning, Deep Learning, Computer Vision, NLP, Artificial Intelligence, Large Language Models.</div>
+    </div>
+
+    <div class="reveal">
+      <div class="eyebrow">06 · Verified</div>
+      <h2 class="section-title" style="font-size:26px;">Achievements</h2>
+      <ul class="cert-list">
+        <li>Qualified GATE 2024 — Computer Science</li>
+        <li>Introduction to Machine Learning — Acmegrade</li>
+        <li>Joy of Computing Using Python — NPTEL</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">07 · Open Channel</div>
+    <h2>Let's build something<br>worth detecting.</h2>
+    <p>Open to AI Engineer, Data Scientist, and GenAI roles.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:shivanitiwari645@gmail.com">shivanitiwari645@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/shivani-tiwari-2b9b303a7/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/shivaprogrammer" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="tel:+916392954137">+91 6392954137</a>
+    </div>
+    <div class="foot-note">© 2026 Shivani Tiwari · Built with a bit of anomaly detection.</div>
+  </div>
+</footer>
+
+<script>
+  // Animated anomaly-detection waveform in hero
+  const canvas = document.getElementById('waveform');
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize(){
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const anomalyX = 0.68; // matches flag-label text
+  let t = 0;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const midY = h * 0.6;
+    const amp = h * 0.22;
+
+    ctx.beginPath();
+    for(let x=0; x<=w; x+=2){
+      const nx = x / w;
+      let y = Math.sin(nx*16 + t) * amp * 0.35 + Math.sin(nx*4 + t*0.5) * amp * 0.4;
+      // anomaly spike
+      const dist = Math.abs(nx - anomalyX);
+      if(dist < 0.045){
+        const spike = (1 - dist/0.045);
+        y -= spike * amp * 2.1;
+      }
+      const py = midY + y;
+      if(x===0) ctx.moveTo(x,py); else ctx.lineTo(x,py);
+    }
+    ctx.strokeStyle = '#4C9FE8';
+    ctx.lineWidth = 1.6;
+    ctx.shadowColor = 'rgba(76,159,232,0.5)';
+    ctx.shadowBlur = 6;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // anomaly marker
+    const ax = anomalyX * w;
+    const ay = midY - amp * 2.1 * 0.98;
+    const pulse = 4 + Math.sin(t*4) * 2;
+    ctx.beginPath();
+    ctx.arc(ax, ay, pulse, 0, Math.PI*2);
+    ctx.fillStyle = '#FFB020';
+    ctx.shadowColor = 'rgba(255,176,32,0.8)';
+    ctx.shadowBlur = 14;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.setLineDash([2,4]);
+    ctx.beginPath();
+    ctx.moveTo(ax, 0);
+    ctx.lineTo(ax, h);
+    ctx.strokeStyle = 'rgba(255,176,32,0.35)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    if(!reduced){ t += 0.018; requestAnimationFrame(draw); }
+  }
+  draw();
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
